@@ -1,0 +1,45 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+allprojects {
+    apply plugin: "java"
+    version = "1.0.0"
+    ext {
+        gdxVersion = "1.12.1"
+        lwjgl3Version = "3.3.3"
+    }
+    repositories {
+        mavenCentral()
+    }
+    tasks.withType(JavaCompile) {
+        options.encoding = "UTF-8"
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+project(":core") {
+    dependencies {
+        api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    }
+}
+
+project(":desktop") {
+    dependencies {
+        implementation project(":core")
+        implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    }
+}
+
+tasks.register("runDesktop", JavaExec) {
+    group = "application"
+    classpath = project(":desktop").sourceSets.main.runtimeClasspath
+    mainClass = "com.inf1009.desktop.DesktopLauncher"
+    workingDir = file("assets")
+    jvmArgs "-XstartOnFirstThread"
+}

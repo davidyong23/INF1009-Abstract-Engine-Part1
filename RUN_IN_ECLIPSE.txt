@@ -1,0 +1,31 @@
+RUNNING IN ECLIPSE (Java 8 / Temurin)
+
+You already have:
+- Eclipse IDE
+- Java 8 (Temurin)
+
+One-time requirements:
+1) Internet access (first import downloads libGDX jars from Maven Central)
+2) Eclipse "Maven Integration (m2e)" plugin (usually already built-in)
+
+Steps:
+1. Extract this zip.
+2. In Eclipse: File > Import... > Maven > Existing Maven Projects
+3. Root Directory: choose the extracted folder "INF1009_Part1_AbstractEngine"
+4. It should detect 3 projects:
+   - INF1009_Part1_AbstractEngine (parent)
+   - core
+   - desktop
+5. Finish, then wait for "Downloading..." to complete (bottom-right progress).
+6. Run:
+   - Expand project "desktop"
+   - Open: src/main/java/com/inf1009/desktop/DesktopLauncher.java
+   - Right-click > Run As > Java Application
+
+If "Run As" still doesn't show:
+- Right-click desktop project > Maven > Update Project... (tick "Force Update") > OK
+- Ensure Eclipse uses Java 8:
+  Window > Preferences > Java > Installed JREs -> select Temurin 1.8
+
+If you see natives error:
+- Project > Clean... then re-run DesktopLauncher.
